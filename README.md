@@ -6,6 +6,6 @@ This is a super special compilation of letters from your friends & families!! �
 
 Kasi at the end of the day the messages for each person in your life is yung pinapakita dito hehehe. ❤️🔥
 
-! I love you so much 💕
+I love you so much 💕
 and read welllss!! 📖🌟💋
 
