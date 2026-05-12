@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎂 Birthday Archive</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&family=Caveat:wght@400;600;700&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#00ff41;--g2:#00cc33;--g3:#007a1f;--gd:#003b11;
+  --gsm:0 0 6px #00ff41,0 0 12px #00ff41;
+  --gmd:0 0 8px #00ff41,0 0 22px #00ff41;
+  --glg:0 0 12px #00ff41,0 0 35px #00ff41,0 0 70px rgba(0,255,65,.25);
+  --pcb:#0c2a0c;--pcb2:#193619;
+}
+html,body{min-height:100vh;background:#000;color:var(--g);font-family:'Share Tech Mono',monospace;overflow-x:hidden}
+
+.floats{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.fi{position:absolute;opacity:.07;animation:fup linear infinite;user-select:none}
+@keyframes fup{0%{transform:translateY(110vh) rotate(0deg);opacity:0}10%{opacity:.09}90%{opacity:.07}100%{transform:translateY(-20vh) rotate(360deg);opacity:0}}
+
+.page{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px 16px;position:relative;z-index:1}
+.page.on{display:flex}
+.pscroll{justify-content:flex-start!important;padding-top:44px!important;padding-bottom:60px!important}
+
+/* HOME */
+.hbox{display:flex;flex-direction:column;align-items:center;gap:20px;max-width:440px;width:100%}
+.htitle{font-family:'VT323',monospace;font-size:1.35rem;letter-spacing:5px;text-align:center;text-shadow:var(--gsm);animation:tpulse 2.5s ease-in-out infinite}
+@keyframes tpulse{0%,100%{text-shadow:var(--gsm)}50%{text-shadow:var(--glg)}}
+.cake{font-size:4rem;line-height:1;animation:cbounce 2s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(0,255,65,.4))}
+@keyframes cbounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.06)}}
+
+/* ARDUINO BOARD */
+.board{width:100%;background:linear-gradient(135deg,var(--pcb2) 0%,var(--pcb) 45%,var(--pcb2) 100%);border:2px solid #2c5c2c;border-radius:12px;padding:18px;position:relative;box-shadow:0 0 35px rgba(0,255,65,.12),0 0 0 1px #0a1f0a,inset 0 0 50px rgba(0,0,0,.45)}
+.board::before{content:'';position:absolute;inset:0;border-radius:12px;background:linear-gradient(90deg,transparent 49.5%,rgba(0,80,0,.1) 50%,transparent 50.5%) 0 0/28px 28px,linear-gradient(0deg,transparent 49.5%,rgba(0,80,0,.07) 50%,transparent 50.5%) 0 0/28px 28px;pointer-events:none}
+.btop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.blbl{font-size:.5rem;color:#3a6a3a;letter-spacing:2px}
+.bleds{display:flex;gap:6px}
+.led{width:8px;height:8px;border-radius:50%;animation:lpulse 2s ease-in-out infinite}
+.lg{background:var(--g);box-shadow:0 0 7px var(--g),0 0 14px var(--g)}
+.lr{background:#ff3300;box-shadow:0 0 7px #ff3300;animation-delay:.4s}
+.ly{background:#ffaa00;box-shadow:0 0 7px #ffaa00;animation-delay:.8s}
+@keyframes lpulse{0%,100%{opacity:1}50%{opacity:.25}}
+.pins{display:flex;gap:3px;margin-bottom:12px}
+.pin{width:7px;height:13px;background:linear-gradient(180deg,#e8c84a,#9a6e10);border-radius:2px 2px 1px 1px}
+
+/* OLED */
+.oled{background:#000;border:2px solid #161616;border-radius:6px;padding:16px;position:relative;overflow:hidden;box-shadow:inset 0 0 35px rgba(0,0,0,.95),0 0 20px rgba(0,255,65,.15)}
+.oled::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.1) 3px,rgba(0,0,0,.1) 4px);pointer-events:none;z-index:5}
+.oled::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.65));pointer-events:none;z-index:4}
+.ohdr{font-family:'VT323',monospace;font-size:.68rem;color:var(--g3);letter-spacing:2px;text-align:center;margin-bottom:12px}
+.nick-display{font-family:'VT323',monospace;font-size:3rem;color:var(--g);text-shadow:var(--gmd);text-align:center;min-height:3.6rem;line-height:1;display:flex;align-items:center;justify-content:center;position:relative;z-index:2}
+.nick-display span{display:inline-block;animation:nickpop .25s ease}
+@keyframes nickpop{0%{opacity:0;transform:scale(.7) translateY(8px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+.obar{width:100%;height:5px;background:#001508;border:1px solid #003b11;border-radius:3px;margin:14px 0 7px;overflow:hidden}
+.obfill{height:100%;background:linear-gradient(90deg,var(--g3),var(--g));box-shadow:0 0 8px var(--g);border-radius:3px;animation:barflow 3s ease-in-out infinite alternate}
+@keyframes barflow{0%{width:20%}100%{width:95%}}
+.oftr{font-family:'VT323',monospace;font-size:.62rem;color:#285228;text-align:center;letter-spacing:1px}
+.bbot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.ic{background:#111;border:1px solid #2a2a2a;border-radius:3px;padding:3px 8px;font-size:.42rem;color:#3a3a3a;letter-spacing:1px}
+.usbp{width:26px;height:10px;background:#1a1a1a;border:1px solid #333;border-radius:2px;display:flex;align-items:center;justify-content:center}
+.usbi{width:18px;height:5px;background:#111;border:1px solid #2a2a2a;border-radius:1px}
+
+/* BUTTONS */
+.cta{width:100%;background:transparent;border:2px solid var(--g);color:var(--g);font-family:'Share Tech Mono',monospace;font-size:.88rem;letter-spacing:3px;padding:14px 24px;cursor:pointer;border-radius:6px;text-transform:uppercase;transition:all .25s;position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;inset:0;background:rgba(0,255,65,.07);transform:translateX(-101%);transition:transform .3s}
+.cta:hover{box-shadow:var(--gmd);transform:translateY(-2px)}.cta:hover::before{transform:translateX(0)}
+.cta:active{transform:translateY(0)}
+.hint{font-family:'VT323',monospace;font-size:.78rem;color:var(--g3);letter-spacing:2px;text-align:center}
+.ghostbtn{background:transparent;border:1px solid var(--g3);color:var(--g3);font-family:'Share Tech Mono',monospace;font-size:.7rem;letter-spacing:2px;padding:8px 18px;cursor:pointer;border-radius:4px;transition:all .2s}
+.ghostbtn:hover{border-color:var(--g);color:var(--g)}
+
+/* SWIPE LETTERS */
+#page-letters{background:#000;overflow:hidden}
+.letters-stage{width:100%;max-width:500px;display:flex;flex-direction:column;align-items:center;gap:0;position:relative}
+.letters-title{font-family:'VT323',monospace;font-size:1.8rem;text-shadow:var(--gsm);letter-spacing:5px;text-align:center;margin-bottom:4px;z-index:1}
+.letters-sub{font-family:'VT323',monospace;font-size:.75rem;color:var(--g3);letter-spacing:2px;text-align:center;margin-bottom:20px;z-index:1}
+.swipe-area{position:relative;width:100%;height:320px;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none}
+.env-card{position:absolute;width:290px;height:190px;border-radius:6px;cursor:grab;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s;will-change:transform}
+.env-card:active{cursor:grabbing}
+.env-body{width:100%;height:100%;border-radius:6px;position:relative;overflow:hidden;background:linear-gradient(160deg,#0d2b0d,#071507);border:1.5px solid var(--g3);box-shadow:0 8px 32px rgba(0,0,0,.7),0 0 0 1px #0a1f0a}
+.env-flap{position:absolute;top:0;left:0;right:0;height:55%;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,#193619,#0d2b0d);border-bottom:1.5px solid var(--g3);transform-origin:top center;transition:transform .4s ease;z-index:2}
+.env-card.top .env-flap{transform:rotateX(0deg)}
+.env-card.top:hover .env-flap{transform:perspective(400px) rotateX(-38deg)}
+.env-seal{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:32px;height:32px;background:radial-gradient(circle,#00cc33,#004d11);border:1.5px solid var(--g2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;box-shadow:0 0 12px rgba(0,255,65,.4);z-index:3;transition:transform .3s}
+.env-card.top:hover .env-seal{transform:translate(-50%,-50%) scale(1.15)}
+.env-from{font-family:'Caveat',cursive;font-size:1.1rem;font-weight:700;color:var(--g);text-align:center;position:absolute;bottom:14px;left:0;right:0;z-index:4;text-shadow:0 0 6px rgba(0,255,65,.3);pointer-events:none}
+.env-from-lbl{font-family:'VT323',monospace;font-size:.55rem;color:var(--g3);letter-spacing:2px;position:absolute;bottom:32px;left:0;right:0;text-align:center;z-index:4;pointer-events:none}
+.swipe-hint{font-family:'VT323',monospace;font-size:.7rem;color:var(--g3);letter-spacing:2px;text-align:center;margin-top:8px;animation:hintblink 2s ease-in-out infinite}
+@keyframes hintblink{0%,100%{opacity:.4}50%{opacity:1}}
+.letter-counter{font-family:'VT323',monospace;font-size:.85rem;color:var(--g2);letter-spacing:3px;margin-top:12px;text-align:center}
+
+/* LETTER MODAL */
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+.modal-backdrop.open{display:flex}
+.letter-modal{position:relative;width:100%;max-width:480px;display:flex;flex-direction:column;align-items:center}
+.modal-env{width:100%;aspect-ratio:1.618/1;position:relative;margin-bottom:-30px;z-index:2;transition:opacity .3s}
+.modal-env-body{width:100%;height:100%;background:linear-gradient(160deg,#0d2b0d,#071507);border:2px solid var(--g2);border-radius:8px;position:relative;overflow:hidden;box-shadow:0 0 40px rgba(0,255,65,.2)}
+.modal-env-flap{position:absolute;top:0;left:0;right:0;height:55%;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,#193619,#0d2b0d);border-bottom:2px solid var(--g2);transform-origin:top center;transition:transform .6s cubic-bezier(.34,1,.64,1);z-index:2}
+.modal-env-flap.opened{transform:perspective(600px) rotateX(-170deg)}
+.modal-env-seal-lg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;background:radial-gradient(circle,#00dd38,#007a1f);border:2px solid var(--g2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;box-shadow:0 0 20px rgba(0,255,65,.5);z-index:3;transition:opacity .3s,transform .3s}
+.modal-env-seal-lg.hide{opacity:0;transform:translate(-50%,-50%) scale(0)}
+.paper-wrap{width:92%;max-width:440px;position:relative;z-index:3;transform:translateY(40px);opacity:0;transition:transform .5s cubic-bezier(.34,1.2,.64,1) .35s, opacity .4s ease .35s}
+.paper-wrap.risen{transform:translateY(0);opacity:1}
+.paper{background:linear-gradient(180deg,#fef9f0,#faf0d7);border-radius:4px;padding:40px 28px 36px;position:relative;box-shadow:0 14px 44px rgba(0,0,0,.75);overflow:hidden;max-height:62vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#007a1f #0a0a0a}
+.paper::-webkit-scrollbar{width:6px}
+.paper::-webkit-scrollbar-track{background:#0a0a0a}
+.paper::-webkit-scrollbar-thumb{background:var(--g3);border-radius:3px}
+.paper::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(transparent,transparent 29px,rgba(180,160,100,.18) 29px,rgba(180,160,100,.18) 30px);pointer-events:none}
+.paper::after{content:'';position:absolute;top:0;left:54px;bottom:0;width:1px;background:rgba(220,140,140,.15);pointer-events:none}
+.pdate{font-family:'Caveat',cursive;font-size:.9rem;color:#9a8060;text-align:right;margin-bottom:14px;position:relative;z-index:2}
+.psal{font-family:'Caveat',cursive;font-size:1.3rem;font-weight:700;color:#4a3520;margin-bottom:10px;position:relative;z-index:2}
+.pbody{font-family:'Shadows Into Light',cursive;font-size:1.05rem;color:#3d2b1f;line-height:2.1;white-space:pre-wrap;position:relative;z-index:2}
+.psign{font-family:'Caveat',cursive;font-size:1.2rem;font-weight:700;color:#5a3e28;text-align:right;margin-top:22px;position:relative;z-index:2}
+.close-hint{font-family:'VT323',monospace;font-size:.7rem;color:var(--g3);letter-spacing:2px;text-align:center;margin-top:12px;cursor:pointer;padding:6px 12px;border:1px solid var(--g3);border-radius:4px;transition:all .2s;background:transparent}
+.close-hint:hover{color:var(--g);border-color:var(--g)}
+.modal-nav{display:flex;align-items:center;gap:16px;margin-top:10px}
+.mnbtn{background:transparent;border:1px solid var(--g3);color:var(--g3);font-family:'VT323',monospace;font-size:1.1rem;letter-spacing:2px;padding:6px 14px;cursor:pointer;border-radius:4px;transition:all .2s}
+.mnbtn:hover:not(:disabled){border-color:var(--g);color:var(--g)}
+.mnbtn:disabled{opacity:.2;cursor:not-allowed}
+.mncnt{font-family:'VT323',monospace;font-size:.85rem;color:var(--g2);letter-spacing:3px}
+
+/* CONFETTI */
+.confwrap{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
+.cbit{position:absolute;animation:cfall linear forwards}
+@keyframes cfall{from{transform:translateY(-12px) rotate(0);opacity:1}to{transform:translateY(108vh) rotate(540deg);opacity:0}}
+
+@media(max-width:480px){
+  .env-card{width:250px;height:164px}
+  .swipe-area{height:280px}
+  .paper{padding:28px 16px 26px;max-height:55vh}
+  .pbody{font-size:.97rem}
+  .nick-display{font-size:2.2rem}
+}
+</style>
+</head>
+<body>
+
+<div class="floats" id="floats"></div>
+<div class="confwrap" id="confetti"></div>
+
+<!-- LETTER MODAL -->
+<div class="modal-backdrop" id="modal" onclick="handleBackdropClick(event)">
+  <div class="letter-modal" id="letterModal">
+    <div class="modal-env" id="modalEnv">
+      <div class="modal-env-body">
+        <div class="modal-env-flap" id="modalFlap"></div>
+        <div class="modal-env-seal-lg" id="modalSeal">💚</div>
+      </div>
+    </div>
+    <div class="paper-wrap" id="paperWrap">
+      <div class="paper" id="paperInner">
+        <div class="pdate">May 13, 2026</div>
+        <div class="psal" id="mpSal"></div>
+        <div class="pbody" id="mpBody"></div>
+        <div class="psign" id="mpSign"></div>
+      </div>
+    </div>
+    <div class="modal-nav">
+      <button class="mnbtn" id="btnPrev" onclick="modalNav(-1)">◀ PREV</button>
+      <div class="mncnt" id="mnCnt">1 / 24</div>
+      <button class="mnbtn" id="btnNext" onclick="modalNav(1)">NEXT ▶</button>
+    </div>
+    <button class="close-hint" onclick="closeModal()">✕ CLOSE LETTER</button>
+  </div>
+</div>
+
+<!-- PAGE 1 — HOME -->
+<div class="page on" id="page-home">
+  <div class="hbox">
+    <div class="htitle">★ &nbsp;H A P P Y &nbsp; B I R T H D A Y&nbsp; ★</div>
+    <div class="cake">🎂</div>
+    <div class="board">
+      <div class="btop">
+        <span class="blbl">ARDUINO UNO R3 // BIRTHDAY_COUNTER.ino</span>
+        <div class="bleds">
+          <div class="led lg"></div>
+          <div class="led lr"></div>
+          <div class="led ly"></div>
+        </div>
+      </div>
+      <div class="pins">
+        <div class="pin"></div><div class="pin"></div><div class="pin"></div>
+        <div class="pin"></div><div class="pin"></div><div class="pin"></div>
+        <div class="pin"></div><div class="pin"></div><div class="pin"></div><div class="pin"></div>
+      </div>
+      <div class="oled">
+        <div class="ohdr">[ HAPPY BIRTHDAY — YOU ARE SO LOVED ]</div>
+        <div class="nick-display"><span id="nickText">RC</span></div>
+        <div class="obar"><div class="obfill"></div></div>
+        <div class="oftr">aka · carlos · carlost · arcee · anak · kulot · hubbywubbybubby ♥</div>
+      </div>
+      <div class="bbot">
+        <div class="ic">ATmega328P</div>
+        <div class="usbp"><div class="usbi"></div></div>
+      </div>
+    </div>
+    <button class="cta" onclick="openLetters()">💌 &nbsp; OPEN BIRTHDAY LETTERS</button>
+  </div>
+</div>
+
+<!-- PAGE 2 — SWIPE LETTERS -->
+<div class="page" id="page-letters" style="overflow:hidden">
+  <div class="letters-stage">
+    <div class="letters-title">✉ BIRTHDAY LETTERS ✉</div>
+    <div class="letters-sub" id="lsub">swipe or tap to open · 24 messages</div>
+    <div class="swipe-area" id="swipeArea"></div>
+    <div class="swipe-hint">← swipe or tap to browse →</div>
+    <div class="letter-counter" id="letterCounter">1 / 21</div>
+    <div style="margin-top:16px">
+      <button class="ghostbtn" onclick="go('home')">← HOME</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   LETTERS DATA
+   Format: { name, salutation, body, signature }
+   ══════════════════════════════════════════ */
+const LETTERS = [
+  {
+    name:"Micah",
+    salutation:"hi dis is Micah (yes yung pinsan ni ate nica) 🎉",
+    body:`I know for one I do NAWT know you personally since I met u through ate nica. But I wanna say HAPPY BIRTHDAY TO YOW kasi wowee you're 21 now 🎉 You're old now and like thrice the age of a 7 year old this year.
+
+idk what to say much but continue being a good friend to ate nicacaca.
+
+Once again.... HAPPY BERTDEY 🎊🎉 uwu ☎️`,
+    signature:"–micah"
+  },
+  {
+    name:"Jian",
+    salutation:"happy birthday",
+    body:`kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot kulot`,
+    signature:"–jian"
+  },
+  {
+    name:"Konks",
+    salutation:"happy birthday carlos",
+    body:`Hopefully this year will be the prosperous for you twin. I remember the first time meeting you I thought you were lowkey an asshole (jus like me back then fr) but lately you've been chill and funny as hell and that's awesome fr fr.
+
+Always look forward in life, remember to be kind to yourself my twin and install deadlock pls. Since you're 21 now drink 10 beers and drive like a boss.
+
+Here's a gif that I hope can inspire you:
+*Yung dont react ayanokoji thumbnail*`,
+    signature:"–Konks"
+  },
+  {
+    name:"Travis",
+    salutation:"hello boss rcpogi, it's Auft, Travis, basta kilala moko man",
+    body:`I've got a lot to say, from battleasya offtopic to osu collab. I remember just sending csgo clips and u reacting to them and us forming a competitive-esque csgo team, planning meetups na di pa nangyayari (we'll make them happen LOL). I would NEVER have imagined na hanggang dito maabot yung friendship natin.
+
+I'm sure u recall na tinulungan mokong icourt si ia non and those memories are fond, but when I failed to do so and you were there, that's what I really cherished. It's not expected for people, even friends, to completely understand what someone is going through but you helped me get through quite possibly the lowest of my lows.
+
+That's part of the things I really appreciate and look up to you about. It's hard to be someone who's funny as shit AND someone who understands and cares for someone's situation. I can't tell you how many times I've legitimately had trouble breathing because we find something mutually funny and laugh our shit off, and how much your advice has actually helped me with my health.
+
+Since it's your 21st now I have not much to say because I believe you have the right mindset to tackle the future. I have faith you'll end up achieving a lot of what you're aiming for, but if it's ever too much to handle, you have what hopefully is the funniest "professional" esports team you've played with.
+
+Cakes and candles brotherman,`,
+    signature:"–travis mcfein"
+  },
+  {
+    name:"Kyle",
+    salutation:"RC,",
+    body:`Hindi ko akalain na sa paglipas ng panahon ay narito na tayo ngayon, nakikipagsapalaran sa kolehiyo.
+
+Mga munting ala-ala natin noong araw na tayo'y bata pa — lalo na ang ating mga biruan, o kaya'y alitan. Hindi ko mapagkakaila na gusto kong balikan ang mga araw na iyon, na hindi tulad ngayon marami nang responsibilidad.
+
+Buong pusong ipinagpapasalamat ang ating ilang taong pagkakaibigan at itinururing narin na kapamilya.
+
+Muli, isang maligayang kaarawan sa iyo RC.`,
+    signature:"–Kyle"
+  },
+  {
+    name:"Gretel",
+    salutation:"Happy birthday carlost!!!",
+    body:`It's been 5 years I think? Since we've met in BA Skyward I believe (or something like that, I have a bad memory) — but it was either in a skywats game, lobby, or even in the poppedcorn clan.
+
+Looking back, 5 years is still a long time and I hope our friendship will keep continuing like this. I don't really have a specific memory because every time we play together with everyone it's always fun and enjoyable. I always laugh at those times even if it's like a few weeks, months, or even years ago.
+
+What I really appreciate about you is how funny you are when you banter around with everyone, and you're very caring for everyone in the group which I really appreciate. You also follow your morals — where if someone did something wrong you point it out — which I also appreciate (or I confused it with another word I forgot 💀).
+
+Now that you're turning 21, I hope you stay well every day. My wishes for you: follow what you always believe in, have fun, and enjoy life as much as you can.`,
+    signature:"–Gretel"
+  },
+  {
+    name:"Ben",
+    salutation:"twn... my letter too long for discord\n\nHello carlost, or rather rafael",
+    body:`I'm honestly in between making a long n genuine letter or a short letter bein all goofy n shit but like. I am ben so fuck it.
+
+Well firstly happy birthday twin, it's your 21st year and lowkey turnin into unc 🦅🦅 but jokes aside you're almost on your way to adulthood where you'll actually be facing real life responsibilities and not being a top nassus with 900 stacks in 25 minutes.
+
+I just wanna go back to how it all began, the holy grail battle asya. Hate it or love it that server genuinely brought me to many amazing people and that includes you. I don't exactly remember how we got close but I think it's from fed and the poppedcorn clan.
+
+Anyways damn it's been 7 years since then cause I know we met pre-covid. Genuinely I think I wouldn't have enjoyed covid without you being a part of it. Our daily bedwars grind with sqbre was full of shit yet so fun. You're very funny to play with pre-mic and post mic usage. I like how contagious your laugh is and I think it plays a big part on the flnh funny moments.
+
+I honestly never thought I'd have an online friend close with for this long cause usually my online friends drift off after a while. But I'm glad to still be able to play with you even though maybe in the future we won't have as much time as we do now.
+
+Throughout every lows and highs of my life you've genuinely helped me get through even the toughest one, and yes that includes the whole gang. Honestly speaking I think I'd be some depressed loner if I had not met yall since I don't really have any personal friends that I play with when at home.
+
+So I just wanna say I'm truly grateful to you for everything you've done twin — even the gifts. Genuinely thank you.
+
+so my summary for this letter is: Summa lumma dumma sjibidi sigms 679967 hehehehhe tungrungsahor mind kontolled mama ammacriminal dubai spidibaum. Agarthan soldier go to narnia fuck. Anyways happiest birthday again twin I hope you enjoy your day and wish you the skibidi rizz sigma`,
+    signature:"–Ben"
+  },
+  {
+    name:"Xander",
+    salutation:"Happy birthday RAFAEL GOD!!!!!!! Sna magdala k cake s school ❤ hehehhehe.",
+    body:`So okay nagkakilala kme ne rc dahil nung first yr kami una nagkausap dahil kailangan mag groupings... Sobrang mahiyain natin lahat nung prang wala balak magusap ang mga tao HAHAHAHHAAHAHAH.
+
+Tapos uhm favorite memory with rc — ano — SABAY KAMING BUMAGSAK NSTP HAHAHHAHAHAHAHAHAHAH. TAPOS SABAY DIN KMI NAG ROUND 3 NG FUCKING DATA STRUC,,,,,,,,,,,,,,,,, TANGINANG GOALS YN AHHAHAHAHAHAHAHHHAHAHA.
+
+Something na naaappreciate q kay rc ay sobrang chill lang, masarap kasama ❤
+
+Wish q sau tol sna mhabol m back subjects m at ska maging healthy, papera, and tomagal pa kau ni vero ayeeeeeeeee.
+
+Happy Birthday tol di na tau nagkikita kc im irreg as fuck.`,
+    signature:"–Xander"
+  },
+  {
+    name:"Jamie",
+    salutation:"Dear RC,",
+    body:`I first met RC sa groupings ng MATH035. I won't lie, inassume ko na he and I would only get along until after matapos yung groupings. Little did I know na we'd actually end up friends for almost 3 years.
+
+I've always struggled with trying to make friends with guys kasi I found it hard to connect with them — hindi ako makahanap ng common ground with other men. Pero with RC it was easy.
+
+It's never a dull moment with RC; sasakyan niya lahat ng trip mo — yung octopus ride kahit takot man siya, Sonic Racing, kung ano man. On top of that, RC is one of the most supportive and patient persons I've had the pleasure of meeting. Never niya akong pinatulan whenever I got unreasonably upset sa kanya or whenever I start being annoying. Whenever I wanted to be serious with dieting or Valorant, tinulungan niya ako hanggang sa kaya niya.
+
+I'm happy to have gotten to know RC. I know I'm not the greatest at showing it, but I hope alam niya that I — and many other people — appreciate him. I also hope to one day show that appreciation... SA BIG BEN YEAAAAH 🗣‼
+
+Happy birthday, RC. Never change 🫡`,
+    signature:"–Jamie"
+  },
+  {
+    name:"Ally",
+    salutation:"Hi hello rc!",
+    body:`Happiest 21st birthday pre! I am super super grateful to be able to meet you and even be your friend.
+
+I love that your lovely gf planned this whole surprise for you and those who put the thought of writing you a letter for your special day — it proves how much you mean to them. We always got you man!
+
+Make this day be all about you and I manifest that you get all the good things and fortune in life to come your way. Always remember that all of us got you and your gf, so don't hesitate to reach out anytime!`,
+    signature:"–Ally"
+  },
+  {
+    name:"Kiel",
+    salutation:"RCCCC, happy happy 21st birthday to you, bro!",
+    body:`When ulittayo punta sa bahay? HAHAHA.
+
+Bro, wish ko lang sa'yo is:
+
+First, maging healthy ka buong buhay mo, and mas maging fit ka pa at sumarap 💪
+
+Second, ipagpatuloy mo lang yung dreams mo, and sana ma-achieve mo yung ultimate goal mo after nitong college days natin.
+
+Lastly, sana maging healthy and magtagal kayo ni Vero sa inyong relationship 💕
+
+Add ko lang pala ito: bro, huwag na huwag mong kakalimutan na maging mabait sa parents mo. Kahit minsan hindi natin gusto yung mga nasasabi nila sa atin, intindihin mo pa rin sila because they are parents for a reason.
+
+And last, RC, I hope na sana mas naging close tayo nung HS, dahil yun yung best memories ko with you!!`,
+    signature:"–kiel"
+  },
+  {
+    name:"Ian",
+    salutation:"Happy 21st birthday RC!!!",
+    body:`Sa sobrang tagal na natin magkaibigan natanda ka na. Simula grade 7 palagi na tayo magkasama at palagi din nag-aasaran. Inaasar pa nga tayo ni Joy dati kasi palagi tayo magkasama.
+
+Hanggang ngayon na college na tayo nakakapag-usap pa din tayo paminsan-minsan, nagkukwentuhan about sa mga gf natin.
+
+And I am thankful na ikaw naging kaibigan ko, sobrang daming memories and happenings.
+
+Anyways HAPPY BIRTHDAY RC!!! Enjoy your day, more birthdays and more memories to come.`,
+    signature:"–ian"
+  },
+  {
+    name:"Jc",
+    salutation:"Yo pare, happy birthday!",
+    body:`Ang laki ng part mo nung G12 days, lalo na yung mga oras na naglalaro tayo ng ML sa room kapag wala tayong ginagawa, pati na rin sa capstone natin.
+
+Solid talaga yung mga memories na yun — from chill moments hanggang sa lock-in moments natin sa exam ni sir AJ.
+
+Sobrang thankful ako na naging kasama kita sa journey na yun, at sana magpatuloy pa yung bond natin kahit kapag nakatungtong na tayo sa real world at ginagampanan ang ating responsibility.
+
+Mag-aya ka lang pare tapos pag lingon mo may hawak na akong alfo at coke — at kung wala kang place meron kala kiel.
+
+Enjoy your day pare, may the God's blessing befall upon you!`,
+    signature:"–jc"
+  },
+  {
+    name:"Duncan",
+    salutation:"Hey Rc!!, happy happy 21st birthday to one of my ogs.",
+    body:`I'm not usually the person who writes long heartful messages but uh anyways.
+
+I know that we haven't talked a lot during college but I just want to say thank you for everything, especially when we were playing Minecraft together. Ang saya!
+
+Anyways I hope you continue being the person who you are today. Goodluck sa studies and much more than that.`,
+    signature:"–duncan"
+  },
+  {
+    name:"Tiongcakez",
+    salutation:"Happy 21st birthday, RC!",
+    body:`I hope your special day is filled with happiness, fun, and unforgettable moments. Turning 21 is a big milestone, and you truly deserve to celebrate it surrounded by the people who care about you the most. I also wish you many more birthdays to come, each one even better than the last.
+
+I just want to share how much I appreciate the memories we've had together. One of the things I'll never forget is when we were in HRC — you were always calling me, teasing me, and bringing good vibes every time. Your friendliness and natural kindness made everything more enjoyable, and I've always appreciated how you treated me.
+
+Of course, I can't forget the times we played Valorant. You were always trash-talking me, but in a fun and lighthearted way that made the game even more entertaining. Those moments are something I'll always look back on and smile about because they show how fun and genuine you are as a person.
+
+As you celebrate your 21st birthday, my advice to you is simple: always stay happy and continue being who you truly are. Never lose that kind and fun personality that makes people enjoy being around you. Always remember that your family is there to guide and support you as you continue pursuing your college journey and your dreams in life.
+
+Once again, happy 21st birthday, RC! Enjoy every moment of your celebration.`,
+    signature:"–tiongcakez"
+  },
+  {
+    name:"Jofy",
+    salutation:"Happy 21st birthday Rc!!",
+    body:`Parang kailan lang magkaklase lang tayo nung senior high, tapos ngayon 21 ka na agad hahaha.
+
+Tahimik ka talaga noon sa classroom pero pag may tripan, nabigla ka nalang sasabay — tapos dun mas nagiging solid yung vibes. Hindi ka yung maingay pero ramdam ka sa group, yung tipong chill lang pero nakakatawa pa rin kasama kahit simpleng usapan lang.
+
+Naalala ko minsan yung mga random kulitan, o yung sabay-sabay lang tayong nagkukwentuhan kahit walang sense minsan pero ang saya pa rin.
+
+Isa sa naaappreciate ko sa'yo ay pagiging genuine mo — walang pilit, walang arte, basta totoo ka lang sa sarili mo and sa mga tao sa paligid mo. You have this calm energy na nakakagaan kasama, parang safe lang yung atmosphere pag andyan ka.
+
+Ngayong 21 ka na bro, sana tuloy mo lang pagiging ikaw. Wag ka mapressure sa life kasi lahat naman tayo nag-fifigure things out pa lang. Try new things, enjoy the little moments, and don't forget to laugh kahit stressful na minsan ang adult life hahaha.
+
+Wishing you good health, success, more memories with good people, and sana mas marami ka pang adventures this year. Stay lowkey pero solid as always — happy birthday Rc, enjoy mo araw mo!!`,
+    signature:"–jofy"
+  },
+  {
+    name:"Tinne",
+    salutation:"hi rc, tin hereee.",
+    body:`idk how to start this off but I first met you through vero and kenla eds irl nung bday ata ni eds yon? I got closer to you thru playing games together bahahahaha.
+
+I don't have a specific memorable moment together with you but every time we play games together, you're like one of the ppl who makes the games fun BAHAHAHAHA IDK HOW TO SPECIFY IT AAAAA.
+
+To me I appreciate that you're a dude who communicates — and that feels like the bare minimum but I know a lot of people who don't really communicate or are afraid to — but you're not, so it's cool that you are 👍👍👍👍
+
+Also wtf mag 21 ka pa lang. GOOD LUCK I wish you a healthy, happy life and that life doesn't give you that much stress and to make it fun din. Un lng z heh.
+
+HAPPY BIRTHDAY MANN 🎉🎉🎉🎉🎉🎉`,
+    signature:"–tinne"
+  },
+  {
+    name:"Kent",
+    salutation:"Happy 21st birthday RC!!!",
+    body:`Grabe naunahan mo pala ako HAHAHHAAH. Parang kailan lang ang liit-liit mo pa, tapos bilog na bilog ang mukha, naglalaro pa tayo noon ng kung ano-ano sa school tapos nagsasabi ng "budder" lalo na nung grade 3 days HAHAHAHA.
+
+Pano nga ba tayo nagkakilala? Hindi ko na tanda eh. Basta tanda ko nalang nung grade 2 magkaibigan na tayo tapos lagi na tayong magkasama — magkasama pa nga bumaba ng section 2 to section 3 HAHAHAHA. Natatandaan ko tuloy yung crush mo noon, pero quiet na tao do ;)
+
+Thank you — kahit matagal tayong hindi nagkausap at nagkasama, tropa-tropa pa rin tayo at medjo close pa rin naman. Nakakamiss yung mga panahon na high school tayo eh, wala pa tayong mga pinoproblema noon, tambay-tambay lang tayo lalo na sa computer lab na paboritong tambayan HAHAHAHA.
+
+Natatandaan ko yung kuya mo non — matangkad at mapayat na ikaw, isip ko pa noon kamukhang-kamukha mo siya. Ngayon ikaw na talaga, pumayat at tumangkad ng malala eh — onti nalang matatangkaran mo na ata ako.
+
+Sana ngayong 21 ka na, masamahan mo na ako mag-gym minsan at makapaghangout tayo sa labas ng school. Ayun lang naman!
+
+Happy Birthday Ulitt at best wishes sa'yo!! penge nalang cake hehe :))`,
+    signature:"–kent"
+  },
+  {
+    name:"Krizia",
+    salutation:"Happy birthday RC!!!",
+    body:`I met RC through Jamie and only knew him as my boyfriend's "topology" groupmate because his role was Rafael Mercado discussing how a donut becomes a mug. I never really thought that I would be close with RC since I had no opportunity to get to know him other than Jamie's stories of him.
+
+But I'm glad I was able to finally meet him sa MMCL when I visited one time — and then I understood why Jamie was friends with him. He's funny, easy to talk to, and above all was welcoming and kind!
+
+I've never really had guy friends since I find it so rare to be able to find something we can bond over, and was even surprised when RC visited Elbi when Jamie decided to visit me that one May, especially since we were not really close. And with that, RC slowly became one of the people I grew genuinely comfortable with.
+
+What I appreciate most about RC is how effortless it feels to be around him. Whether through random conversations, kalokohan, or just simple hangouts, he always made people feel included. He has this warmth and sincerity that makes friendships feel natural, and I think that's something really special about him.
+
+hAPPY BIRTHDAY TO OUR KAPWA BIG BELLY'S!! LET'S GET ONE SOON SINCE DI NA RAW SILA PROBLEMATIC 🤩`,
+    signature:"–kriziyuh"
+  },
+  {
+    name:"Vero",
+    salutation:"Hiii baby! 💚",
+    body:`So this might take long and it might take me a few days for this to finish pero kasi I have so much to say hehe pero I'll stick with the format I gave to the others bago ako magyap.
+
+We met at MATH035 "Mathematics in the world" (What the helly). We had 2 different perspectives on how we met HAHAHA. I saw you alone at a round table so I asked if MAY UUPO SA TABI MO and you went "yerashajdasda" HUUHHHHH???? So umupo na lang ako HAHAHAHA. Yung sa side mo naman there's this girl na lumapit sa'yo and asked if pede siya umupo and you said may uupo dyan AND THEN umupo siya biglaan. ISTG TINANONG KO TALAGA IF MAY UUPO DYAN NOT IF I CAN SIT THERE BUT ANYWAYSS.
+
+Since magkakatabi na tayo with Xander and Jamie, tayo tayo na rin yung naging groupmates along with Gab ba yon HSHSHHS. After that we kept in tabs sa gc natin mga donut — where to the point na kahit hindi about math yung kwentuhan natin, dun parin tayo nagchachat HAHAHAHHA. So there's another gc na ginawa which is yung minecraft gusion lets play since plano nga natin mag Minecraft.
+
+And apparently it's not the messenger gc yung first chat natin. It was TikTok kasi holy shit — yung naging bonding natin was f*cking Johny Cage because of the song international love. We started chatting sa messenger because you sent a funny gif sakin kaya ang hirap mag backread sa chat natin kasi we didn't start with a simple hi. We started because you sent me a gif.
+
+Imma be corny and say every moment with you will be part of my favorites kasi you are my favorite person (yieeee) and a story that I will kwento sa iba or icocommemorate with a photo or a video. But honestly my favorite memory of us is when we were waiting for Jamie and Xander for a class and we waited sa clir einstein. You were sitting beside alexa and I was sitting beside keen ata non. You were probably chatting Xander asking him where he was and natatawa ako kasi I was recording you and you were scrubbing your face vigorously.
+
+That was also the day na tayo lang magkasama pumasok sa class kasi ewan ko kung nasan sila. I was also playing with a filter on TikTok where it's a Minecraft VR bow where it shoots arrows with hearts on it. Ironically binaril kita non so maybe dun ka nainlove sakin hahaha ❤
+
+After that class we hang out sa 7/11 and that's when we actually bonded — laughing at random products sa beauty section and saying shit na "oh I need this oh I want this" and stuff. And then ayun uwian na haha.
+
+Since we got close nga that's when I asked you if you play games and what games you play. And then when we got home, we were still in the mood to play games so niyaya natin sila Jamie and Xander to play Roblox. I added you sa Discord at 23/09/2023 8:40 pm and that was our first vc. I felt so comfortable with you so parang I really wanted you in my space na eh hehe (and in my life huwaw). And then we waited and waited nanaman… AND THEY NEVER CAME SSIBAL. I had so much fun noon — you were really a funny person kasi while waiting we played the boat game and ang funny mo maglaro HSHSHSHHSHS.
+
+Something that I appreciate and what makes you special for me is that your kindness knows no bounds. You're an easygoing and funny guy. You were shy noon like holy shit lagi ka online pero you're not like one of those shy people na HINDI TALAGA MAKIKIPAGUSAP SA IBA. And thank god we bonded and I continuously asked where you were and why you were online noon — until yay nagyayaya ka na na pumasok ako ng 7am for our 8am class shutakels.
+
+We had our challenges from pre-jowa and today jowa pero you were patient with me. I remember noon I didn't like you getting mad or screaming when playing kasi hindi ako sanay don kasi the crackheads don't scream at each other when playing eh haha. Pero you took note of that and changed — and I appreciate that. May moments talaga na you adjusted for me, especially when you control your screaming and anger although I feel like at some point there are moments na need mo ilabas.
+
+You are a sensitive guy — in a good way. You are so empathetic where in if there's a situation where you kwento about your family, friends, or anything in general and you show me your opinion — lagi syang comment with a heart, yknow (like inisip mo muna bago mo sinabi type shi) and I just know na wow this guy is really nice. Like alam mo yun — may moments na hindi ako naaawa pero once I heard your sensitive side and comment napapa "wow oo nga noh im such a BETCH" ako and wow may halo ka sa utak HAHAHAHA.
+
+And lastly — the never-ending story — the fact na you gave me, us, a second chance. Even when I f*cked up, even when I turned my back na, even when sa sobrang blind ko di ko alam na may crush ka pala sakin (oops), even when I was in a relationship you were still there. You were still there and still here. And I think that's the best quality you have my hubbywubbybubby. Your presence is what makes me feel special. The feeling na you were always there with all the emotions I had up until now — through my sadness and happiness, my struggles and accomplishments — my gengschter never left 🥹
+
+My wish for you my supersweethubbywubbybubby is that ALL YOUR WISHES COME TRUE!!! Hehe. Such as academic, life, relationship (if everman may comment ka lmk) and you enjoy your birthday and honestly THIS WEEK enjoy it.
+
+I love you so much my love. 💚`,
+    signature:"–loveydoveybabymissus"
+  },
+  {
+    name:"Eds",
+    salutation:"Hallo RC Happy Happy Birthday",
+    body:`omg u r 21 na seems like kahapon lang nakilala kita from vero and eventually u started dating na. well after a lot of crying from u pero in the end ur happy naman with her. And yeah I just want to Thank you rin since you made our little vero happy. I mean i know you know naman how Vero loves you and well same goes for you din. Hope you guys stay happy and lovey dovey always.
+
+I also want to say thank you for being our friend and being part of the crackheads not only because you make our Vero happy, but you also for being one of my true friends. Also di ko rin makakalimutan yung mga knowledge/tinuro mo saakin I mean I wouldn't know how to aim at Valorant or play league if it wasn't for you and Ben. So yeah all of my achievement's there is because of your teaching. I mean how will I get ace noon If I can't headshot.
+
+Though I still blame you that one time sa valo when we won and u killed me using Sova's ult T_T. and that one time last week sa league when I tried to support u then you threw me away on the other side using the bomb thingy sa ground na red hmmp.
+
+Well kidding aside I just want you to greet you a happy birthday and have a prosperous life with vero. And wishing rin na di nak ayu mag away -_- pero yeah I Hope you enjoy your birthday and hope to see you soon pag gumala tayu.
+
+PS: hope di na kayu mahorny ni Vero and no Gok gok for this year. Pag ginawa niyo yan sige kayu I will manifest u will have 2 triplets someday owo. Anways yun lang Happy birthday uli meow meow.`,
+    signature:"--Eds"
+  },
+  {
+    name:"Nate",
+    salutation:"Happy Birthday, Rafael!",
+    body:`I appreciate our friendship. Honestly, those late-night Valorant sessions with the gang are unforgettable for me. No matter how the matches go, just hanging out and bonding with you guys always puts a smile on my face and keeps me in high spirits. Hoping I could make more memories with you guys. Enjoy your day broo!`,
+    signature:"--Nate"
+  },
+  {
+    name:"Yani",
+    salutation:"Hi RC! Happy happy HAPPY BIRTHDAY!",
+    body:`I know we don't usually interact much other than in games like Valo and stuff, but I wanted to say na I appreciate having you around. Kahit minsan you rage or yell sa games, I get it naman- it's the adrenaline and ragebaiters mhm mhm pero I want you to know na I'm grateful that you're around. You're a pretty chill dude yes yes and I can tell that you make Vero very very happy.
+
+I don't know if you've heard anyone else say this yet- pero you're doing great as a boyfriend to Vero mhm mhm. Pero rn- this letter's about you. U. Gets ba? HAHAHA anyways! Happy birthday ulit, RC! Welcome to the old people's club. Ilan taon ka na? 21? HAH Old! Pero seriously- keep being you bro. Even though sometimes you ragebait or get ragebaited- you're still cool and great.
+
+I'm not really the best with letters so if you find this cheesy or cringe- then womp womp! Pero ayun- stay safe and happy birthday to you! I hope all your wishes come true and I hope we become closer as friends yes yes! If you ever need help with anything, know that we- your friends- will always be here for you no matter what.`,
+    signature:"--Yani"
+  },
+  {
+    name:"Kuya Brian",
+    salutation:"Happiest birthday to you, my brother.",
+    body:`I know I'm not the best kuya you could ask for. We disagree on a lot of things, but disagreeing with you is also my way of showing my love for you. I want you to become better than me and our father. I want you to always think farther and deeper than Tatay and I do.
+
+That's why, sometimes, when I feel like you're not using your full potential and intelligence, I get frustrated with you — because I know you're way, way, way, way better than that.
+
+However, even though we disagree on a lot of things, I hope you'll still feel free and comfortable coming to your big brother for advice or help. I'll always do my best to support you in whatever you want to do. I'll always stand in front of you to protect you from any danger… except kay Mama, syempre. Bahala ka d'yan, hahahaha.
+
+I love you, Rc. We all love you. Khalee loves you, Yumi loves you, and ewan ko lang kay Kenzo.`,
+    signature:"—Kuya Brian"
+  },
+   {
+    name:"Ma",
+    salutation:"Hi Nak😘Happy happy Birthday🥰🥳💞🎂🎁",
+    body:`ang bilis talaga nang panahon,parang kailan lang e Baby pa kita,kalong kalong pa kita,sinusundan kita at baka madapa ka sa iyong paglalakad,lagi akong nakasunod sayu hehe,kahit ngayun malaki kana,21 kna lagi padin akong nakaangtabay sayu,kasi ikaw aking Baby Rc Boy🥰,Wish lo sayu Nak,Cyempre always Goodhealth,at kung ano man yung mga gusto mo sa buhay mo, na gusto mong gawain naway makamit mo,andito lang kami palagi nang Tatay mo pati nadin si kuya mo,huwag ka sanang magbabago kay Mama,patuloy mopa din ang pagiging sweet mo kahit binata kana at may Girlfriend kana.patuloy molang ang pagiging mabait na anak,isang kayamanan nayan nang magulang kapag ang anak nila e mabait sa magulang nila🥰❤️ ano ba gusto mo ngayun Bday mo?kung kaya naman namin ibigay nang Tatay mo e ibibigay namin🥰😀,matanda na talaga kami nang Tatay mo,21 kna,ibig sabihin madadagdagan naman ang idad nmin nnag Tatay mo hehe,pero cyempre grateful kami nang tatay mo kasi umabot ka sa idad mo ngayun nang maayos na binata🥰💞,basta Nak kahit matanda na kami ni Tatay mo huwag kang magbabago samin,again Anak Rafael Carlos Labador Mercado,Happy happy Bday,Love you Anak Dami dami😘💞....`,
+    signature:"–Ma"
+  },
+  {
+    name:"Tatay",
+    salutation:"Happy Birthday!!",
+    body:`I'm not used to giving messages thru chat or text, and honestly I prefer to say it personally, you and your kuya know that, I always tell you how much I love you every chance I get, especially kapag sumasabay ka sa akin sa umaga. One of the most awaited event of the week for me is yung coffee time nating tatlo ng kuya mo, although lately hindi tayo natutuloy, it is in these moments that both of you are more relaxed, with every sip of coffee you open up more and tell stories, what you wanted for in your future, what's currently happening in school or at work ng kuya mo. During that time, I feel our bond transcends father-son dynamic into a friendship. We, kami ng mama are always very proud of both of you and your kuya, not just because of your diligence to study hard but more so because both you and your kuya are very respectful and kind sons. At 21, do not be too pressured to intuitively know your career path, financial future, and life goals immediately Enjoy life, lighten up, just enjoy life, smile more, laugh more. Ito din ang lagi kong sinasabi sa kuya mo, but always, always be responsible and accountable. You define your own life, you'll make your own decision, so think long and hard before you act. Always be thankful to God, for everything. Always say a prayer before going to bed, kahit simpleng thank you lord lang. Always remember, you are deeply loved. Stay happy and know that we're wishing you the best in life as always. I love you.`,
+    signature:"-Tatay"
+  },
+];
+
+/* ── CONFIG ── */
+const NICKNAMES = ["RC","carlos","carlost","carlolos","arcee","anak","kulot","hubbywubbybubby","supersweethubbywubby"];
+
+/* ── STATE ── */
+let stackOrder = [];
+let currentModalIdx = 0;
+let nickIdx = 0;
+
+/* ── INIT ── */
+(function(){
+  spawnFloats();
+  startNickCycle();
+  stackOrder = LETTERS.map((_,i)=>i);
+  buildStack();
+
+  document.addEventListener('keydown', e => {
+    const modal = document.getElementById('modal');
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'ArrowLeft') modalNav(-1);
+    else if (e.key === 'ArrowRight') modalNav(1);
+    else if (e.key === 'Escape') closeModal();
+  });
+})();
+
+/* ── NICK CYCLE ── */
+function startNickCycle() {
+  const el = document.getElementById('nickText');
+  setInterval(() => {
+    nickIdx = (nickIdx + 1) % NICKNAMES.length;
+    el.style.opacity = '0';
+    el.style.transform = 'scale(.7) translateY(8px)';
+    el.style.transition = 'opacity .2s, transform .2s';
+    setTimeout(() => {
+      el.textContent = NICKNAMES[nickIdx];
+      el.style.opacity = '1';
+      el.style.transform = 'scale(1) translateY(0)';
+    }, 220);
+  }, 1400);
+}
+
+/* ── FLOATS ── */
+function spawnFloats() {
+  const el = document.getElementById('floats');
+  const pool = ['🎂','🎉','🕯️','✨','🎈','🎁','💚','⭐','🌟','🎊','🥳','💌','🎀'];
+  for (let i = 0; i < 22; i++) {
+    const d = document.createElement('div');
+    d.className = 'fi';
+    d.textContent = pool[i % pool.length];
+    d.style.cssText = `left:${Math.random()*100}vw;top:${100+Math.random()*50}vh;font-size:${.9+Math.random()*2}rem;animation-duration:${14+Math.random()*20}s;animation-delay:${-Math.random()*22}s`;
+    el.appendChild(d);
+  }
+}
+
+/* ── NAV ── */
+function go(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+  document.getElementById('page-' + id).classList.add('on');
+  window.scrollTo(0,0);
+}
+function openLetters() {
+  confetti();
+  setTimeout(() => { stackOrder = LETTERS.map((_,i)=>i); buildStack(); go('letters'); }, 400);
+}
+
+/* ── CONFETTI ── */
+function confetti() {
+  const w = document.getElementById('confetti');
+  const cols = ['#00ff41','#39ff14','#00cc33','#ffd700','#ff69b4','#00bfff','#fff'];
+  for (let i = 0; i < 120; i++) {
+    const b = document.createElement('div'); b.className = 'cbit';
+    const sz = 6 + Math.random()*9;
+    b.style.cssText = `left:${Math.random()*100}vw;top:-14px;width:${sz}px;height:${sz}px;background:${cols[~~(Math.random()*cols.length)]};border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${1.5+Math.random()*2.8}s;animation-delay:${Math.random()*1.8}s`;
+    w.appendChild(b);
+  }
+  setTimeout(()=>w.innerHTML='', 6000);
+}
+
+/* ── SWIPE STACK ── */
+function buildStack() {
+  const area = document.getElementById('swipeArea');
+  area.innerHTML = '';
+  const visible = stackOrder.slice(0, 5);
+  [...visible].reverse().forEach((letterIdx, revPos) => {
+    const pos = visible.length - 1 - revPos;
+    const card = makeEnvCard(letterIdx, pos);
+    area.appendChild(card);
+  });
+  updateCounter();
+}
+
+function makeEnvCard(letterIdx, stackPos) {
+  const l = LETTERS[letterIdx];
+  const card = document.createElement('div');
+  card.className = 'env-card' + (stackPos === 0 ? ' top' : '');
+  card.dataset.letterIdx = letterIdx;
+  card.innerHTML = `<div class="env-body"><div class="env-flap"></div><div class="env-seal">💚</div><div class="env-from-lbl">FROM</div><div class="env-from">${l.name}</div></div>`;
+
+  if (stackPos > 0) {
+    const offsets = [
+      'translateY(8px) rotate(2deg) scale(.96)',
+      'translateY(16px) rotate(-3deg) scale(.92)',
+      'translateY(24px) rotate(1.5deg) scale(.88)',
+      'translateY(30px) rotate(-2deg) scale(.84)',
+    ];
+    card.style.transform = offsets[stackPos-1] || offsets[3];
+    card.style.zIndex = 5 - stackPos;
+    return card;
+  }
+
+  card.style.zIndex = 5;
+  let startX = 0, startY = 0, isDragging = false, moved = false;
+
+  function onStart(cx, cy) { startX=cx; startY=cy; isDragging=true; moved=false; card.style.transition='none'; }
+  function onMove(cx, cy) {
+    if (!isDragging) return;
+    const dx=cx-startX, dy=cy-startY;
+    if (Math.abs(dx)>5||Math.abs(dy)>5) moved=true;
+    card.style.transform=`translateX(${dx}px) translateY(${dy*.3}px) rotate(${dx*.1}deg)`;
+  }
+  function onEnd(cx) {
+    if (!isDragging) return;
+    isDragging=false;
+    const dx=cx-startX;
+    if (!moved) { openModal(parseInt(card.dataset.letterIdx)); return; }
+    if (Math.abs(dx)>80) flyCard(card, dx>0?'right':'left');
+    else { card.style.transition='transform .35s cubic-bezier(.34,1.56,.64,1)'; card.style.transform='translateX(0) rotate(0)'; }
+  }
+
+  card.addEventListener('mousedown', e=>onStart(e.clientX,e.clientY));
+  document.addEventListener('mousemove', e=>{if(isDragging)onMove(e.clientX,e.clientY);});
+  document.addEventListener('mouseup', e=>{if(isDragging)onEnd(e.clientX);});
+  card.addEventListener('touchstart', e=>onStart(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+  card.addEventListener('touchmove', e=>onMove(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+  card.addEventListener('touchend', e=>onEnd(e.changedTouches[0].clientX));
+
+  return card;
+}
+
+function flyCard(card, dir) {
+  card.style.transition='transform .4s ease, opacity .4s ease';
+  card.style.transform=dir==='left'?'translateX(-140%) rotate(-20deg)':'translateX(140%) rotate(20deg)';
+  card.style.opacity='0'; card.style.zIndex='0';
+  stackOrder.push(stackOrder.shift());
+  setTimeout(()=>buildStack(), 380);
+}
+
+function updateCounter() {
+  document.getElementById('letterCounter').textContent=`${stackOrder[0]+1} / ${LETTERS.length}`;
+}
+
+/* ── MODAL ── */
+function openModal(letterIdx) {
+  currentModalIdx = letterIdx;
+  renderModal(letterIdx, false);
+  document.getElementById('modal').classList.add('open');
+  requestAnimationFrame(()=>{
+    setTimeout(()=>{ document.getElementById('modalFlap').classList.add('opened'); document.getElementById('modalSeal').classList.add('hide'); },100);
+    setTimeout(()=>document.getElementById('paperWrap').classList.add('risen'),450);
+  });
+}
+
+function renderModal(letterIdx, animate) {
+  const l = LETTERS[letterIdx];
+  document.getElementById('mpSal').textContent=l.salutation;
+  document.getElementById('mpBody').textContent=l.body;
+  document.getElementById('mpSign').textContent=l.signature;
+  document.getElementById('mnCnt').textContent=`${letterIdx+1} / ${LETTERS.length}`;
+  document.getElementById('btnPrev').disabled=letterIdx===0;
+  document.getElementById('btnNext').disabled=letterIdx===LETTERS.length-1;
+  document.getElementById('paperInner').scrollTop=0;
+  if (animate) {
+    const pw=document.getElementById('paperWrap');
+    pw.classList.remove('risen'); pw.style.transition='none';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ pw.style.transition=''; pw.classList.add('risen'); }));
+  }
+}
+
+function modalNav(dir) {
+  const newIdx=currentModalIdx+dir;
+  if (newIdx<0||newIdx>=LETTERS.length) return;
+  currentModalIdx=newIdx;
+  renderModal(currentModalIdx,true);
+  const pos=stackOrder.indexOf(currentModalIdx);
+  if (pos>0) { stackOrder.splice(pos,1); stackOrder.unshift(currentModalIdx); buildStack(); }
+}
+
+function closeModal() {
+  const pw=document.getElementById('paperWrap');
+  pw.classList.remove('risen');
+  setTimeout(()=>{ document.getElementById('modalFlap').classList.remove('opened'); document.getElementById('modalSeal').classList.remove('hide'); },100);
+  setTimeout(()=>document.getElementById('modal').classList.remove('open'),400);
+}
+
+function handleBackdropClick(e) {
+  if (e.target===document.getElementById('modal')) closeModal();
+}
+</script>
+</body>
+</html>
